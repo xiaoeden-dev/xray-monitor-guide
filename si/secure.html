@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server එක ආරක්ෂා කරන්න · Xray Monitor Guide</title>
+<meta name="description" content="VPS, 3x-ui සහ Xray Monitor dashboard එක ගැන මුල ඉඳන්ම සිංහලෙන්.">
+<meta name="theme-color" content="#2F6FEB">
+<link rel="alternate" hreflang="en" href="../secure.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-tile.svg">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">අන්තර්ගතයට යන්න</a>
+<header class="top">
+<button class="icon-btn menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Menu එක open කරන්න">☰</button>
+<a class="brand" href="./"><img src="../assets/logo-tile.svg" alt="" width="30" height="30"><span>Xray Monitor <small>Guide</small></span></a>
+<span class="spacer"></span>
+<a class="icon-btn lang-btn" id="lang" href="../secure.html" hreflang="en" lang="en" data-lang="en" aria-label="Read in English (ඉංග්‍රීසියෙන් කියවන්න)"><span aria-hidden="true">🌐</span>English</a>
+<button class="icon-btn" id="theme" type="button">Theme: Auto</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Guide එකේ chapters">
+<h4><span>1</span>මෙතනින් පටන් ගන්න</h4>
+<a href="./">ආයුබෝවන්</a>
+<a href="vps.html">VPS එකක් කියන්නේ මොකක්ද?</a>
+<a href="terminal.html">Terminal එක සහ SSH</a>
+<a href="commands.html">ඔයා පාවිච්චි කරන commands</a>
+<a href="files.html">Files මාරු කරන හැටි</a>
+<h4><span>2</span>හැම දේම එකට වැඩ කරන හැටි</h4>
+<a href="how-it-works.html">මුළු පින්තූරයම</a>
+<h4><span>3</span>ඔයාගේ server එක හදමු</h4>
+<a href="get-vps.html">Server එකක් ගන්න</a>
+<a href="first-login.html">මුල්ම login එක සහ updates</a>
+<a href="secure.html" aria-current="page">Server එක ආරක්ෂා කරන්න</a>
+<a href="install-3xui.html">3x-ui install කරන්න</a>
+<a href="access-log.html">Access log එක on කරන්න</a>
+<a href="tailscale.html">Tailscale එක්ක private access</a>
+<h4><span>4</span>Dashboard එක</h4>
+<a href="dashboard.html">මේකෙන් වෙන්නේ මොකක්ද</a>
+<a href="install-dashboard.html">Install කරන හැටි</a>
+<a href="tour.html">Pages ටික බලමු</a>
+<a href="sessions.html">Sessions තේරුම් ගමු</a>
+<a href="deleting.html">Data ආරක්ෂිතව delete කරන්න</a>
+<h4><span>5</span>හොඳ තත්වෙන් තියාගන්න</h4>
+<a href="health.html">හරියට වැඩද?</a>
+<a href="backups.html">Backups</a>
+<a href="updates.html">Updates සහ rollback</a>
+<h4><span>6</span>උදව්</h4>
+<a href="troubleshooting.html">අවුලක් වුණොත්</a>
+<a href="glossary.html">වචන මාලාව</a>
+</nav>
+<main id="main">
+<article class="content">
+<div class="crumb">ඔයාගේ server එක හදමු</div><h1>Server එක ආරක්ෂා කරන්න</h1><p class="lead">Firewall එක on කරලා, ඔයා තෝරන දොරවල් විතරක් ඇරලා තියන්න.</p><div class="meta"><span class=pill>විනාඩි 10</span><span class=pill>කලින්ම රතු box එක කියවන්න</span></div>
+
+<p class="reveal">Internet එකේ තියෙන servers වලට දවස පුරාම robots passwords try කරනවා. <b><a class="term" href="glossary.html#firewall">Firewall</a></b> එකක් ඔයාට ඕනේ ඒවා හැර අනිත් හැම <b><a class="term" href="glossary.html#port">port</a></b> එකක්ම (දොරක්) වහනවා. Ubuntu ගේ firewall එකට කියන්නේ <code>ufw</code>.</p>
+<div class="note bad reveal"><span class="ic" aria-hidden="true">×</span><div><b class="t">Firewall එක on කරන්න කලින් SSH open කරන්න</b><p>SSH allow නොකර firewall එක on කළොත්, ඔයාට ඔයාගෙම server එකෙන් එළියට වෙනවා. එතකොට ඒක හදන්න provider ගේ web console එක ඕනේ වෙනවා. පියවර පිළිවෙලට කරන්න.</p></div></div>
+<ol class="steps"><li class="reveal"><h3>SSH allow කරන්න</h3><p>මේකෙන් ඔයාගේ දොර (port 22) ඇරලා තියනවා:</p><div class="code"><div class="code-head"><span class="where server">Server එකේ</span><span class="lbl"></span><button class="copy" type="button">Copy</button></div><pre>ufw allow OpenSSH</pre></div></li><li class="reveal"><h3>Clients පාවිච්චි කරන ports allow කරන්න</h3><p>ඔයාගේ Xray inbounds listen කරන්නේ පස්සේ 3x-ui එකේදී ඔයා තෝරන ports වල. ගොඩක්ම පාවිච්චි වෙන්නේ 443. Inbound port එකකට line එක ගානේ දාන්න:</p><div class="code"><div class="code-head"><span class="where server">Server එකේ</span><span class="lbl"></span><button class="copy" type="button">Copy</button></div><pre>ufw allow 443/tcp</pre></div></li><li class="reveal"><h3>3x-ui panel port එක ගැන තීරණය කරන්න</h3><p>3x-ui ගේම web panel එකත් port එකක listen කරනවා (installer එක කියයි මොකක්ද කියලා). ඒක open කරන්න, නැත්නම් වහලා තියලා <a href="tailscale.html">Tailscale</a> හරහා private විදිහට යන්න. දෙවෙනි එක වඩා ආරක්ෂිතයි.</p><div class="code"><div class="code-head"><span class="where server">Server එකේ</span><span class="lbl"></span><button class="copy" type="button">Copy</button></div><pre><span class="c"># Tailscale panel එකට පාවිච්චි කරන්නේ නැත්නම් විතරක්:</span>
+ufw allow PANEL-PORT/tcp</pre></div></li><li class="reveal"><h3>On කරන්න</h3><p>SSH එකට බාධා වෙන්න පුළුවන් කියලා warning එකක් දෙනවා. පියවර 1 දී ඔයා SSH allow කළා, ඒ නිසා <code>y</code> type කරන්න.</p><div class="code"><div class="code-head"><span class="where server">Server එකේ</span><span class="lbl"></span><button class="copy" type="button">Copy</button></div><pre>ufw enable</pre></div></li><li class="reveal"><h3>බලන්න</h3><div class="code"><div class="code-head"><span class="where server">Server එකේ</span><span class="lbl"></span><button class="copy" type="button">Copy</button></div><pre>ufw status</pre></div><div class="out"><div class="out-head">ඔයාට පේන්න ඕනේ මේ වගේ දෙයක්</div><pre>Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere
+443/tcp                    ALLOW       Anywhere</pre></div></li></ol>
+<div class="note reveal"><span class="ic" aria-hidden="true">i</span><div><b class="t">ඔයාගේ provider ටත් firewall එකක් තියෙන්න පුළුවන්</b><p>සමහර providers ලගේ website එකේ වෙනම firewall එකක් තියෙනවා. Port එකක් <code>ufw</code> එකේ open වුණාට තාම යන්න බැරි නම්, එතනත් බලන්න.</p></div></div>
+<h2 class="reveal">තවත් ආරක්ෂාවට (ලෑස්ති වුණාම)</h2>
+<ul class="reveal"><li>Password එක වෙනුවට <b>SSH keys</b>: අනුමාන කරන්න බැරි, ඔයාගේ PC එකේ තියෙන key file එකක්.</li><li><b>fail2ban</b>: ආයේ ආයේ වැරදි password ගහන addresses block කරනවා. 3x-ui menu එකෙන් ඒක install කරලා දෙනවා.</li></ul>
+
+<nav class="pager" aria-label="කලින් සහ ඊළඟ page"><a class="prev" href="first-login.html"><small>← කලින්</small>මුල්ම login එක සහ updates</a><a class="next" href="install-3xui.html"><small>ඊළඟ →</small>3x-ui install කරන්න</a></nav>
+<footer><span>Xray Monitor Guide · මුල ඉඳන්ම ඉගෙන ගන්න අයට</span><span>3x-ui හෝ Xray projects වලට සම්බන්ධ නැහැ.</span></footer>
+</article>
+</main>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

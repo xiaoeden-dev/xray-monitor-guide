@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>මුළු පින්තූරයම · Xray Monitor Guide</title>
+<meta name="description" content="VPS, 3x-ui සහ Xray Monitor dashboard එක ගැන මුල ඉඳන්ම සිංහලෙන්.">
+<meta name="theme-color" content="#2F6FEB">
+<link rel="alternate" hreflang="en" href="../how-it-works.html">
+<link rel="icon" type="image/svg+xml" href="../assets/logo-tile.svg">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">අන්තර්ගතයට යන්න</a>
+<header class="top">
+<button class="icon-btn menu-btn" id="menu" aria-controls="side" aria-expanded="false" aria-label="Menu එක open කරන්න">☰</button>
+<a class="brand" href="./"><img src="../assets/logo-tile.svg" alt="" width="30" height="30"><span>Xray Monitor <small>Guide</small></span></a>
+<span class="spacer"></span>
+<a class="icon-btn lang-btn" id="lang" href="../how-it-works.html" hreflang="en" lang="en" data-lang="en" aria-label="Read in English (ඉංග්‍රීසියෙන් කියවන්න)"><span aria-hidden="true">🌐</span>English</a>
+<button class="icon-btn" id="theme" type="button">Theme: Auto</button>
+</header>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Guide එකේ chapters">
+<h4><span>1</span>මෙතනින් පටන් ගන්න</h4>
+<a href="./">ආයුබෝවන්</a>
+<a href="vps.html">VPS එකක් කියන්නේ මොකක්ද?</a>
+<a href="terminal.html">Terminal එක සහ SSH</a>
+<a href="commands.html">ඔයා පාවිච්චි කරන commands</a>
+<a href="files.html">Files මාරු කරන හැටි</a>
+<h4><span>2</span>හැම දේම එකට වැඩ කරන හැටි</h4>
+<a href="how-it-works.html" aria-current="page">මුළු පින්තූරයම</a>
+<h4><span>3</span>ඔයාගේ server එක හදමු</h4>
+<a href="get-vps.html">Server එකක් ගන්න</a>
+<a href="first-login.html">මුල්ම login එක සහ updates</a>
+<a href="secure.html">Server එක ආරක්ෂා කරන්න</a>
+<a href="install-3xui.html">3x-ui install කරන්න</a>
+<a href="access-log.html">Access log එක on කරන්න</a>
+<a href="tailscale.html">Tailscale එක්ක private access</a>
+<h4><span>4</span>Dashboard එක</h4>
+<a href="dashboard.html">මේකෙන් වෙන්නේ මොකක්ද</a>
+<a href="install-dashboard.html">Install කරන හැටි</a>
+<a href="tour.html">Pages ටික බලමු</a>
+<a href="sessions.html">Sessions තේරුම් ගමු</a>
+<a href="deleting.html">Data ආරක්ෂිතව delete කරන්න</a>
+<h4><span>5</span>හොඳ තත්වෙන් තියාගන්න</h4>
+<a href="health.html">හරියට වැඩද?</a>
+<a href="backups.html">Backups</a>
+<a href="updates.html">Updates සහ rollback</a>
+<h4><span>6</span>උදව්</h4>
+<a href="troubleshooting.html">අවුලක් වුණොත්</a>
+<a href="glossary.html">වචන මාලාව</a>
+</nav>
+<main id="main">
+<article class="content">
+<div class="crumb">හැම දේම එකට වැඩ කරන හැටි</div><h1>මුළු පින්තූරයම</h1><p class="lead">කොටස් පහයි, එක ගලායාමයි. මේ පින්තූරය තේරුණාට පස්සේ, guide එකේ ඉතුරු ඔක්කොම එක box එකක් ගානේ setup කරන එක විතරයි.</p><div class="meta"><span class=pill>විනාඩි 5</span><span class=pill>Interactive</span></div>
+<div class="flow reveal">
+<svg viewBox="0 0 880 300" role="group" aria-label="කොටස් සම්බන්ධ වෙන හැටි. Box එකක් තෝරලා ඒ ගැන කියවන්න.">
+<path id="w1" class="wire" d="M150 80 H300"/><path id="w2" class="wire" d="M480 80 H630"/>
+<path id="w3" class="wire dash" d="M390 115 V200"/><path id="w4" class="wire dash" d="M480 240 H630"/>
+<circle class="dot" r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+<circle class="dot" r="6"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+<circle class="dot log" r="5"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+<circle class="dot log" r="5"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+<g class="node" tabindex="0" role="button" data-title="1. ඔයාගේ apps (clients)" data-text="VPN වගේ app එකක් (v2rayNG, Hiddify, Nekoray වගේ) run වෙන phones සහ computers. හැම එකකටම 3x-ui එකෙන් හදපු තමන්ගේම client profile එකක් තියෙනවා. ඒවා තමන්ගේ internet traffic එක ඔයාගේ server එකට යවනවා."><rect x="30" y="45" width="120" height="70" rx="14"/><text x="90" y="77" text-anchor="middle">ඔයාගේ apps</text><text class="sub" x="90" y="96" text-anchor="middle">phones, PCs</text></g><g class="node" tabindex="0" role="button" data-title="2. 3x-ui එකෙන් පාලනය කරන Xray" data-text="Xray කියන්නේ apps වල traffic එක අරගෙන internet එකට යවන, ඔයාගේ server එකේ තියෙන engine එක. 3x-ui කියන්නේ Xray setup කරන්න පාවිච්චි කරන ලේසි web panel එක: inbounds, clients, ports. ඒක install කරන්නේ chapter 3 වල."><rect x="300" y="45" width="180" height="70" rx="14"/><text x="390" y="77" text-anchor="middle">Xray + 3x-ui</text><text class="sub" x="390" y="96" text-anchor="middle">ඔයාගේ VPS එකේ</text></g><g class="node" tabindex="0" role="button" data-title="3. Internet එක" data-text="ඔයාගේ clients යන websites සහ services. ඒ අයට පේන්නේ visit එක එන්නේ phone එකෙන් නෙවෙයි, ඔයාගේ server එකේ address එකෙන් කියලා."><rect x="630" y="45" width="180" height="70" rx="14"/><text x="720" y="77" text-anchor="middle">Internet එක</text><text class="sub" x="720" y="96" text-anchor="middle">websites, apps</text></g><g class="node" tabindex="0" role="button" data-title="4. Access log එක" data-text="Client කෙනෙක් කොහේ හරි connect වෙන හැම පාරම Xray text file එකක line එකක් ලියනවා: කවදද, මොන client ද, කොහේටද. ඒක default එකෙන් off; chapter 3 වල ඔයා ඒක on කරනවා. තැඹිලි තිත් තමයි ඒ lines."><rect x="300" y="200" width="180" height="75" rx="14"/><text x="390" y="234" text-anchor="middle">Access log</text><text class="sub" x="390" y="253" text-anchor="middle">connection එකකට line එකයි</text></g><g class="node" tabindex="0" role="button" data-title="5. Xray Monitor (collector + dashboard)" data-text="Collector එක access log එක වැඩෙනකොට කියවලා, හැම line එකක්ම database එකක save කරලා, sessions වලට group කරනවා. Dashboard එක කියන්නේ ඒ ඔක්කොම ඔයාට පෙන්නන website එක. ඒක log එක කියවනවා විතරයි: Xray හෝ 3x-ui කවදාවත් වෙනස් කරන්නේ නෑ."><rect x="630" y="200" width="180" height="75" rx="14"/><text x="720" y="234" text-anchor="middle">Xray Monitor</text><text class="sub" x="720" y="253" text-anchor="middle">collector + dashboard</text></g>
+</svg>
+<div class="flow-info" id="flow-info" aria-live="polite"></div>
+<p class="flow-hint">ඕනෑම box එකක් තෝරලා ඒකෙන් වෙන්නේ මොකක්ද කියලා කියවන්න. නිල් තිත් traffic, තැඹිලි තිත් log lines.</p>
+</div>
+<h2 class="reveal">එකම දේ, එක වාක්‍යයකින්</h2>
+<ol class="reveal">
+<li>ඔයාගේ <b>apps</b> traffic එක ඔයාගේ server එකට යවනවා.</li>
+<li><b>Xray</b> ඒක internet එකට යවනවා. <b>3x-ui</b> කියන්නේ Xray වල control panel එක විතරයි.</li>
+<li>හැම connection එකකටම Xray <b>access log</b> එකේ line එකක් ලියනවා.</li>
+<li><b>Xray Monitor</b> ඒ log එක කියවලා ඔයාට ඇත්තටම තේරෙන dashboard එකක් බවට පත් කරනවා.</li>
+</ol>
+<h2 class="reveal">එක server එකක websites දෙකක්</h2>
+<p class="reveal">අන්තිමට ඔයාට login වෙන්න web pages දෙකක් තියෙයි. දෙක පටලවගන්න එපා:</p>
+<div class="table-box reveal"><table class="table"><thead><tr><th></th><th>3x-ui panel</th><th>Xray Monitor dashboard</th></tr></thead><tbody><tr><td>වැඩේ</td><td>Setup කරන්න: clients, inbounds, ports</td><td>වෙන දේ බලන්න: කවුද කොහේට කවදා connect වුණේ</td></tr><tr><td>Xray වෙනස් කරනවද?</td><td>ඔව්</td><td>නෑ, log එක කියවනවා විතරයි</td></tr><tr><td>Address</td><td><code>http://YOUR-SERVER-IP:PANEL-PORT/PANEL-PATH</code></td><td><code>http://YOUR-PRIVATE-IP:8080</code></td></tr></tbody></table></div>
+<div class="note warn reveal"><span class="ic" aria-hidden="true">!</span><div><b class="t">Access log එක කියන්නේ පුද්ගලික data</b><p>හැම client කෙනෙක්ම යන websites log එකේ සටහන් වෙනවා. වෙන අයත් ඔයාගේ server එක පාවිච්චි කරනවා නම්, ඒක monitor කරනවා කියලා ඒ අයට කියන්න, dashboard එක private විදිහට තියාගන්න, ඕනේ කරන history ප්‍රමාණය විතරක් තියාගන්න. Dashboard එකේ history delete කරන්න tools තියෙන්නේ හරියටම ඒ නිසා.</p></div></div>
+
+<nav class="pager" aria-label="කලින් සහ ඊළඟ page"><a class="prev" href="files.html"><small>← කලින්</small>Files මාරු කරන හැටි</a><a class="next" href="get-vps.html"><small>ඊළඟ →</small>Server එකක් ගන්න</a></nav>
+<footer><span>Xray Monitor Guide · මුල ඉඳන්ම ඉගෙන ගන්න අයට</span><span>3x-ui හෝ Xray projects වලට සම්බන්ධ නැහැ.</span></footer>
+</article>
+</main>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
